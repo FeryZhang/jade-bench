@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+# datasets, models and local runs are created locally (see data/README.md)
+data/*
+!data/README.md
+models/
+runs/
+*.onnx
+*.pt

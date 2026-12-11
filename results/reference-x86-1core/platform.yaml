@@ -1,0 +1,14 @@
+name: reference-x86-1core
+summary: one core of an Intel Xeon (x86-64, AVX-512 VNNI, AMX-INT8) · ONNX Runtime CPU · 1 intra-op thread
+cpu: Intel Xeon server processor (x86-64; AVX2, AVX-512F/BW, AVX-512 VNNI, AVX-VNNI, AMX-INT8)
+cores_used: 1
+emulates: the per-task CPU budget of one core of an embedded multi-core system-on-chip
+runtime: ONNX Runtime, CPUExecutionProvider, ORT_ENABLE_ALL graph optimisation
+threads: {intra_op: 1, inter_op: 1, execution_mode: sequential}
+python: "3.12"
+os: Linux
+load_conditions:
+  idle: no co-located work (mean CPU share of the inference thread 0.989)
+  contended: CPU-bound co-located process for the whole run (mean CPU share 0.512)
+  bursty: co-located process with exponential busy/sleep periods, 1.5 s mean each (mean CPU share 0.835)
+year: 2026

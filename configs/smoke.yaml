@@ -1,0 +1,20 @@
+# Five-minute smoke campaign: one model, two precisions, one adaptive ladder, two loads.
+protocol: "1.0"
+name: smoke
+deadline_ms: 100
+controller_deadline_ms: 100
+confidence: 0.25
+pin_cpu: 0
+dataset: {name: kitti, split: val}
+models: [yolo11n]
+nms_free: []
+precisions: [fp32, int8]
+input_sizes: [640, 320]
+adaptive:
+  ADP-11n-int8: [[yolo11n, int8, 640], [yolo11n, int8, 320]]
+bursty: {busy_s: 1.5, idle_s: 1.5, seed: 7}
+campaign:
+  - condition: clean
+    configs: all
+    loads: [idle, contended]
+quantization: {method: minmax, calibration_images: 64, seed: 0}

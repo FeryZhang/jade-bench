@@ -1,0 +1,33 @@
+{
+ "warning": {
+  "u_c": 1.0,
+  "h_min": 100.0,
+  "T_h": 2.0,
+  "Tw": 1.0,
+  "min_obs": 4,
+  "span": 0.3,
+  "T_req": 1.0,
+  "pre": 1.0,
+  "late_tol": 1.0
+ },
+ "replay": {
+  "conditions": [
+   "clean",
+   "night"
+  ],
+  "resolution_variants": [
+   "clean"
+  ],
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "keyframe_seeds": [
+   1,
+   2
+  ],
+  "keyframe_stride": 15
+ },
+ "fps": 30.0
+}

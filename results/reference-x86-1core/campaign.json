@@ -1,0 +1,374 @@
+{
+ "protocol": "1.0",
+ "jade": "1.0.0",
+ "n_images": 367,
+ "n_events": 906,
+ "config": {
+  "protocol": "1.0",
+  "name": "jade-v1",
+  "deadline_ms": 100,
+  "controller_deadline_ms": 100,
+  "confidence": 0.25,
+  "pin_cpu": 0,
+  "dataset": {
+   "name": "kitti",
+   "split": "val"
+  },
+  "models": [
+   "yolov8n",
+   "yolo11n",
+   "yolo11s",
+   "yolov10n"
+  ],
+  "nms_free": [
+   "yolov10n"
+  ],
+  "precisions": [
+   "fp32",
+   "int8"
+  ],
+  "input_sizes": [
+   640,
+   480,
+   320
+  ],
+  "adaptive": {
+   "ADP-11n-int8": [
+    [
+     "yolo11n",
+     "int8",
+     640
+    ],
+    [
+     "yolo11n",
+     "int8",
+     480
+    ],
+    [
+     "yolo11n",
+     "int8",
+     320
+    ]
+   ],
+   "ADP-11s-int8": [
+    [
+     "yolo11s",
+     "int8",
+     640
+    ],
+    [
+     "yolo11s",
+     "int8",
+     480
+    ],
+    [
+     "yolo11s",
+     "int8",
+     320
+    ]
+   ],
+   "ADP-MS-int8": [
+    [
+     "yolo11s",
+     "int8",
+     640
+    ],
+    [
+     "yolo11n",
+     "int8",
+     640
+    ],
+    [
+     "yolo11n",
+     "int8",
+     480
+    ],
+    [
+     "yolo11n",
+     "int8",
+     320
+    ]
+   ]
+  },
+  "bursty": {
+   "busy_s": 1.5,
+   "idle_s": 1.5,
+   "seed": 7
+  },
+  "campaign": [
+   {
+    "condition": "clean",
+    "configs": "all",
+    "loads": [
+     "idle",
+     "contended",
+     "bursty"
+    ]
+   },
+   {
+    "condition": "night",
+    "configs": {
+     "fixed_sizes": [
+      640,
+      320
+     ],
+     "adaptive": [
+      "ADP-11s-int8",
+      "ADP-MS-int8"
+     ]
+    },
+    "loads": [
+     "idle",
+     "bursty"
+    ]
+   },
+   {
+    "condition": "blur",
+    "configs": {
+     "fixed_sizes": [
+      640,
+      320
+     ],
+     "adaptive": [
+      "ADP-11s-int8",
+      "ADP-MS-int8"
+     ]
+    },
+    "loads": [
+     "idle"
+    ]
+   }
+  ],
+  "quantization": {
+   "method": "minmax",
+   "calibration_images": 64,
+   "seed": 0
+  }
+ },
+ "ladders": {
+  "yolov8n-fp32-640": [
+   [
+    "yolov8n",
+    "fp32",
+    640
+   ]
+  ],
+  "yolov8n-fp32-480": [
+   [
+    "yolov8n",
+    "fp32",
+    480
+   ]
+  ],
+  "yolov8n-fp32-320": [
+   [
+    "yolov8n",
+    "fp32",
+    320
+   ]
+  ],
+  "yolov8n-int8-640": [
+   [
+    "yolov8n",
+    "int8",
+    640
+   ]
+  ],
+  "yolov8n-int8-480": [
+   [
+    "yolov8n",
+    "int8",
+    480
+   ]
+  ],
+  "yolov8n-int8-320": [
+   [
+    "yolov8n",
+    "int8",
+    320
+   ]
+  ],
+  "yolo11n-fp32-640": [
+   [
+    "yolo11n",
+    "fp32",
+    640
+   ]
+  ],
+  "yolo11n-fp32-480": [
+   [
+    "yolo11n",
+    "fp32",
+    480
+   ]
+  ],
+  "yolo11n-fp32-320": [
+   [
+    "yolo11n",
+    "fp32",
+    320
+   ]
+  ],
+  "yolo11n-int8-640": [
+   [
+    "yolo11n",
+    "int8",
+    640
+   ]
+  ],
+  "yolo11n-int8-480": [
+   [
+    "yolo11n",
+    "int8",
+    480
+   ]
+  ],
+  "yolo11n-int8-320": [
+   [
+    "yolo11n",
+    "int8",
+    320
+   ]
+  ],
+  "yolo11s-fp32-640": [
+   [
+    "yolo11s",
+    "fp32",
+    640
+   ]
+  ],
+  "yolo11s-fp32-480": [
+   [
+    "yolo11s",
+    "fp32",
+    480
+   ]
+  ],
+  "yolo11s-fp32-320": [
+   [
+    "yolo11s",
+    "fp32",
+    320
+   ]
+  ],
+  "yolo11s-int8-640": [
+   [
+    "yolo11s",
+    "int8",
+    640
+   ]
+  ],
+  "yolo11s-int8-480": [
+   [
+    "yolo11s",
+    "int8",
+    480
+   ]
+  ],
+  "yolo11s-int8-320": [
+   [
+    "yolo11s",
+    "int8",
+    320
+   ]
+  ],
+  "yolov10n-fp32-640": [
+   [
+    "yolov10n",
+    "fp32",
+    640
+   ]
+  ],
+  "yolov10n-fp32-480": [
+   [
+    "yolov10n",
+    "fp32",
+    480
+   ]
+  ],
+  "yolov10n-fp32-320": [
+   [
+    "yolov10n",
+    "fp32",
+    320
+   ]
+  ],
+  "yolov10n-int8-640": [
+   [
+    "yolov10n",
+    "int8",
+    640
+   ]
+  ],
+  "yolov10n-int8-480": [
+   [
+    "yolov10n",
+    "int8",
+    480
+   ]
+  ],
+  "yolov10n-int8-320": [
+   [
+    "yolov10n",
+    "int8",
+    320
+   ]
+  ],
+  "ADP-11n-int8": [
+   [
+    "yolo11n",
+    "int8",
+    640
+   ],
+   [
+    "yolo11n",
+    "int8",
+    480
+   ],
+   [
+    "yolo11n",
+    "int8",
+    320
+   ]
+  ],
+  "ADP-11s-int8": [
+   [
+    "yolo11s",
+    "int8",
+    640
+   ],
+   [
+    "yolo11s",
+    "int8",
+    480
+   ],
+   [
+    "yolo11s",
+    "int8",
+    320
+   ]
+  ],
+  "ADP-MS-int8": [
+   [
+    "yolo11s",
+    "int8",
+    640
+   ],
+   [
+    "yolo11n",
+    "int8",
+    640
+   ],
+   [
+    "yolo11n",
+    "int8",
+    480
+   ],
+   [
+    "yolo11n",
+    "int8",
+    320
+   ]
+  ]
+ }
+}

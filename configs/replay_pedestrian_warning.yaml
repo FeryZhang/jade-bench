@@ -1,0 +1,18 @@
+# Application layer: pedestrian conflict warning replayed on JAAD (30 fps).
+# All thresholds were fixed on the oracle replay before any configuration was replayed.
+warning:
+  u_c: 1.0        # half-width of the ego corridor in body heights: |u| <= u_c
+  h_min: 100.0    # range condition: box height >= h_min px (at 1080 image lines)
+  T_h: 2.0        # warn when the predicted time to zone entry is <= T_h (s)
+  Tw: 1.0         # sliding window of the constant-velocity fit (s)
+  min_obs: 4      # observations required in the window
+  span: 0.3       # minimum time span covered by the window (s)
+  T_req: 1.0      # required warning lead time (s)
+  pre: 1.0        # minimum track history before the event (s)
+  late_tol: 1.0   # warnings up to this long after the event count as late, not missed (s)
+replay:
+  conditions: [clean, night]
+  resolution_variants: [clean]   # also evaluate with 2 Hz annotations
+  seeds: [1, 2, 3]
+  keyframe_seeds: [1, 2]
+  keyframe_stride: 15            # 30 Hz / 15 = 2 Hz keyframes (nuScenes-style)

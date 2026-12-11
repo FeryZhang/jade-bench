@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use JADE-Bench, its protocol or its released logs, please cite it as below."
+title: "JADE-Bench: Joint Accuracy-Deadline Evaluation of Compressed Models for Embedded Perception"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Fengyuan
+    affiliation: New York University
+    email: fz2240@nyu.edu
+  - family-names: Guo
+    given-names: Zixuan
+    affiliation: New York University
+version: 1.0.0
+date-released: 2026-12-10
+license: Apache-2.0
+keywords:
+  - embedded perception
+  - real-time systems
+  - deadline
+  - model compression
+  - quantization
+  - object detection
+  - pedestrian safety
+  - benchmark
+abstract: >-
+  JADE-Bench is a per-sample, time-stamped benchmark that evaluates compressed perception models by
+  whether each required output is both correct and delivered before its deadline. It provides the JADE
+  protocol, a Python toolkit, released per-event logs of 135 measured runs, and a 30 Hz
+  pedestrian conflict-warning replay on JAAD.
+preferred-citation:
+  type: generic
+  title: "Joint Accuracy and Deadline Evaluation of Compressed Models for Embedded Perception"
+  authors:
+    - family-names: Zhang
+      given-names: Fengyuan
+      affiliation: New York University
+    - family-names: Guo
+      given-names: Zixuan
+      affiliation: New York University
+  year: 2026
+  notes: "Manuscript"

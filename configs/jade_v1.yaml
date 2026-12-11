@@ -1,0 +1,42 @@
+# JADE-Bench v1.0 reference campaign: the configuration behind the paper and the leaderboard.
+protocol: "1.0"
+name: jade-v1
+deadline_ms: 100              # reference deadline D of the summaries and the leaderboard
+controller_deadline_ms: 100   # deadline D_c targeted by the adaptive policies
+confidence: 0.25              # detection score threshold of a correct event
+pin_cpu: 0                    # inference worker and load generator share this core (null = no pinning)
+
+dataset:
+  name: kitti
+  split: val
+
+models: [yolov8n, yolo11n, yolo11s, yolov10n]
+nms_free: [yolov10n]          # emits final detections, no NMS in the timed path
+precisions: [fp32, int8]
+input_sizes: [640, 480, 320]
+
+adaptive:                     # execution ladders, most accurate level first
+  ADP-11n-int8: [[yolo11n, int8, 640], [yolo11n, int8, 480], [yolo11n, int8, 320]]
+  ADP-11s-int8: [[yolo11s, int8, 640], [yolo11s, int8, 480], [yolo11s, int8, 320]]
+  ADP-MS-int8:  [[yolo11s, int8, 640], [yolo11n, int8, 640], [yolo11n, int8, 480], [yolo11n, int8, 320]]
+
+bursty:                       # on/off co-located load with exponential busy and sleep periods
+  busy_s: 1.5
+  idle_s: 1.5
+  seed: 7
+
+campaign:                     # 27 x 3 + 18 x 2 + 18 x 1 = 135 measured runs
+  - condition: clean
+    configs: all
+    loads: [idle, contended, bursty]
+  - condition: night
+    configs: {fixed_sizes: [640, 320], adaptive: [ADP-11s-int8, ADP-MS-int8]}
+    loads: [idle, bursty]
+  - condition: blur
+    configs: {fixed_sizes: [640, 320], adaptive: [ADP-11s-int8, ADP-MS-int8]}
+    loads: [idle]
+
+quantization:
+  method: minmax
+  calibration_images: 64      # drawn from the KITTI training split, disjoint from evaluation
+  seed: 0
